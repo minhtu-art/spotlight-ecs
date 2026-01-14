@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spotlight — MediaSchool en live</title>
+
+  <!-- Fonts (alternatives propres et faciles) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --yellow:#FFD200;
+      --pink:#FF4FB8;
+      --black:#111111;
+      --white:#FFFFFF;
+      --cream:#FFF3C4;
+      --shadow: 0 12px 30px rgba(0,0,0,.10);
+      --radius: 22px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--yellow);
+      color:var(--black);
+      font-family: Raleway, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.4;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      background:var(--black);
+      color:var(--white);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:baseline; gap:10px;
+      font-family: Montserrat, sans-serif;
+      font-weight:800;
+      letter-spacing:.5px;
+    }
+    .brand span{color:var(--yellow)}
+    .menu{
+      display:flex; gap:16px; align-items:center;
+      font-weight:600;
+      font-size:14px;
+      opacity:.95;
+    }
+    .menu a{padding:8px 10px; border-radius:12px}
+    .menu a:hover{background:rgba(255,255,255,.08)}
+    .cta{
+      background:var(--pink); color:var(--white);
+      padding:10px 14px; border-radius:14px;
+      font-family: Montserrat, sans-serif;
+      font-weight:800;
+      box-shadow: 0 10px 20px rgba(0,0,0,.18);
+      white-space:nowrap;
+    }
+
+    /* Hero */
+    .hero{
+      padding:54px 0 26px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .card{
+      background:var(--white);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .heroLeft{
+      padding:28px 26px 22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .accentBar{
+      position:absolute; left:18px; top:18px; bottom:18px;
+      width:12px; border-radius:12px;
+      background:var(--pink);
+    }
+    h1{
+      margin:0 0 12px;
+      font-family: Montserrat, sans-serif;
+      font-size:46px;
+      line-height:1.05;
+      letter-spacing:-.5px;
+      padding-left:22px;
+    }
+    .lead{
+      margin:0 0 18px;
+      font-size:16px;
+      opacity:.95;
+      max-width:52ch;
+      padding-left:22px;
+    }
+    .heroActions{
+      display:flex; gap:12px; flex-wrap:wrap;
+      padding-left:22px;
+      margin:18px 0 14px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 14px;
+      border-radius:16px;
+      font-family: Montserrat, sans-serif;
+      font-weight:800;
+      border:2px solid var(--black);
+      background:var(--white);
+    }
+    .btn.primary{
+      background:var(--pink);
+      color:var(--white);
+      border-color:transparent;
+    }
+    .chips{
+      display:flex; gap:10px; flex-wrap:wrap;
+      padding-left:22px;
+      margin-top:10px;
+    }
+    .chip{
+      background:var(--cream);
+      border-radius:999px;
+      padding:8px 10px;
+      font-weight:600;
+      font-size:13px;
+    }
+
+    .heroRight{
+      background:linear-gradient(180deg, #111111, #1a1a1a);
+      color:var(--white);
+      padding:26px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .neon{
+      position:absolute; inset:-40px -40px auto auto;
+      width:220px; height:220px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,79,184,.55), transparent 60%);
+      filter: blur(2px);
+    }
+    .posterTitle{
+      font-family: Montserrat, sans-serif;
+      font-weight:900;
+      font-size:42px;
+      margin:0;
+      color:var(--yellow);
+      letter-spacing:1px;
+    }
+    .posterSub{margin:10px 0 0; opacity:.9}
+    .posterMeta{
+      margin-top:18px;
+      display:grid;
+      gap:10px;
+      font-size:14px;
+      opacity:.95;
+    }
+    .posterMeta div{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      padding:10px 12px;
+      border-radius:16px;
+    }
+
+    /* Sections */
+    section{padding:26px 0}
+    h2{
+      font-family: Montserrat, sans-serif;
+      font-weight:900;
+      margin:0 0 12px;
+      font-size:26px;
+    }
+    .sectionLead{margin:0 0 18px; max-width:70ch}
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+    .miniCard{
+      background:var(--white);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .miniCard:before{
+      content:"";
+      position:absolute; left:0; top:0; bottom:0;
+      width:10px; background:var(--pink);
+      border-radius:12px;
+    }
+    .miniCard h3{
+      margin:0 0 8px;
+      font-family: Montserrat, sans-serif;
+      font-weight:900;
+      font-size:16px;
+      padding-left:10px;
+    }
+    .miniCard p{margin:0; padding-left:10px; opacity:.95}
+
+    /* Programme */
+    .tabs{
+      display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;
+    }
+    .tab{
+      background:rgba(17,17,17,.08);
+      padding:10px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-family: Montserrat, sans-serif;
+      cursor:pointer;
+      border:1px solid rgba(17,17,17,.10);
+    }
+    .tab.active{background:var(--black); color:var(--white)}
+    .schedule{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .slot{
+      background:var(--white);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+    .time{
+      font-family: Montserrat, sans-serif;
+      font-weight:900;
+      color:var(--pink);
+      margin-bottom:6px;
+    }
+
+    /* Lists */
+    ul.clean{margin:0; padding-left:18px}
+    ul.clean li{margin:6px 0}
+
+    /* Footer */
+    footer{
+      background:var(--black);
+      color:var(--white);
+      padding:22px 0;
+      margin-top:26px;
+    }
+    .foot{
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      opacity:.95;
+      font-size:14px;
+    }
+    .foot b{color:var(--yellow)}
+
+    /* Responsive */
+    @media (max-width: 940px){
+      .heroGrid{grid-template-columns:1fr}
+      h1{font-size:38px}
+      .grid3{grid-template-columns:1fr}
+      .schedule{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <div class="nav">
+      <div class="brand"><span>SPOTLIGHT</span> <small style="opacity:.85;font-weight:700">by ECS</small></div>
+      <nav class="menu">
+        <a href="#programme">Programme</a>
+        <a href="#talents">Talents</a>
+        <a href="#animations">Animations</a>
+        <a href="#infos">Infos pratiques</a>
+      </nav>
+      <a class="cta" href="#billetterie">Billetterie</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="heroGrid">
+        <div class="card heroLeft">
+          <div class="accentBar"></div>
+          <h1>MediaSchool en live :<br>le festival qui met vos talents<br>en lumière</h1>
+          <p class="lead">
+            Performances, expositions, projections, DJ set et animations à l’ECS Paris.
+            Une expérience créative unique portée par les étudiants.
+          </p>
+          <div class="heroActions">
+            <a class="btn primary" href="#billetterie">Réserver ma place</a>
+            <a class="btn" href="#programme">Voir le programme</a>
+          </div>
+          <div class="chips">
+            <div class="chip">📍 ECS Paris</div>
+            <div class="chip">🗓️ Vendredi + Samedi</div>
+            <div class="chip">⏰ 18h–01h / 10h–16h</div>
+          </div>
+        </div>
+
+        <div class="heroRight">
+          <div class="neon"></div>
+          <p class="posterTitle">SPOTLIGHT</p>
+          <p class="posterSub">European Communication School — MediaSchool</p>
+          <div class="posterMeta">
+            <div><b>Ce que vous vivez :</b> expo + scène live + DJ set + interviews</div>
+            <div><b>Pour qui :</b> étudiants, équipes, proches</div>
+            <div><b>Objectif :</b> créer la hype et vous renvoyer vers la billetterie</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section id="concept">
+    <div class="container">
+      <h2>Le concept</h2>
+      <p class="sectionLead">
+        Spotlight rassemble les talents des écoles parisiennes du groupe MediaSchool pour une expérience créative :
+        performances, expositions et projections. L’événement met aussi en lumière les talents “de l’ombre”
+        (réalisation, photo, montage, design…).
+      </p>
+
+      <div class="grid3">
+        <div class="miniCard">
+          <h3>Comprendre l’événement</h3>
+          <p>Des infos claires : lieu, dates, programmation, accès.</p>
+        </div>
+        <div class="miniCard">
+          <h3>Valoriser les talents</h3>
+          <p>Talents artistiques + talents techniques (after-movie, interviews, captation).</p>
+        </div>
+        <div class="miniCard">
+          <h3>Créer la communauté</h3>
+          <p>Une ambiance festival, de la “hype” et un rendez-vous inter-campus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMME -->
+  <section id="programme">
+    <div class="container">
+      <h2>Programme</h2>
+      <p class="sectionLead">Deux temps forts : lancement le vendredi soir, expo + animations le samedi.</p>
+
+      <div class="tabs" aria-label="Onglets programme">
+        <div class="tab active">Vendredi — Soirée de lancement</div>
+        <div class="tab">Samedi — Expo & Animations</div>
+      </div>
+
+      <div class="schedule">
+        <div class="slot">
+          <div class="time">18h00 — 01h00</div>
+          <div><b>Expos</b> : photo • mode • vidéo</div>
+          <div><b>Scène</b> : live • DJ set</div>
+        </div>
+        <div class="slot">
+          <div class="time">15h00 — 16h00 (sam.)</div>
+          <div><b>Accueil VIP</b> (vend.)</div>
+          <div><b>Interviews</b> : alumni & artistes</div>
+          <div><b>Clôture</b> : prise de parole + projet commun</div>
+        </div>
+      </div>
+      <p style="margin-top:10px;opacity:.9;font-size:14px">
+        Remplacez/complétez ici avec les horaires exacts validés dans votre planning.
+      </p>
+    </div>
+  </section>
+
+  <!-- TALENTS -->
+  <section id="talents">
+    <div class="container">
+      <h2>Talents</h2>
+      <p class="sectionLead">
+        Une programmation pluridisciplinaire : créateurs du live, de l’audiovisuel et de la mode.
+      </p>
+
+      <div class="grid3">
+        <div class="miniCard"><h3>📷 Photo</h3><p>Expositions, portraits, séries, univers visuels.</p></div>
+        <div class="miniCard"><h3>👗 Mode</h3><p>Créations, styling, merchandising, friperie.</p></div>
+        <div class="miniCard"><h3>🎬 Vidéo</h3><p>Projections, réalisations, motion & montage.</p></div>
+        <div class="miniCard"><h3>🎤 Live</h3><p>Chant, musique, scène et DJ set.</p></div>
+        <div class="miniCard"><h3>🎙️ Interviews</h3><p>Journalisme, présentateurs, échanges.</p></div>
+        <div class="miniCard"><h3>🎞️ After-movie</h3><p>Captation & diffusion, montage et storytelling.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIMATIONS -->
+  <section id="animations">
+    <div class="container">
+      <h2>Animations</h2>
+      <div class="grid3">
+        <div class="miniCard"><h3>🧥 Atelier friperie</h3><p>Style, luxe responsable, mise en valeur.</p></div>
+        <div class="miniCard"><h3>📸 Photobooth</h3><p>Souvenirs, fun, contenu social.</p></div>
+        <div class="miniCard"><h3>🎧 Capsule studio</h3><p>Mini-studio pour interviews & capsules.</p></div>
+        <div class="miniCard"><h3>🎤 Interviews</h3><p>Alumni et artistes, moments forts.</p></div>
+        <div class="miniCard"><h3>🖍️ Fresque digitale</h3><p>Dessins + messages, modération, affichage live.</p></div>
+        <div class="miniCard"><h3>🏷️ Tags</h3><p>Expressions visuelles et participatives.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFOS -->
+  <section id="infos">
+    <div class="container">
+      <h2>Infos pratiques</h2>
+      <div class="grid3">
+        <div class="miniCard">
+          <h3>Le lieu</h3>
+          <p><b>ECS Paris</b> : amphithéâtre, salles d’expo, salle de projection, salle de concert, studio, bar-restau.</p>
+        </div>
+        <div class="miniCard">
+          <h3>Accès</h3>
+          <p>Métro / bus / accès PMR : à compléter avec l’adresse exacte + itinéraires.</p>
+        </div>
+        <div class="miniCard">
+          <h3>Sur place</h3>
+          <p>Vestiaire, accueil, sécurité, son & lumière. <b>Billetterie obligatoire en amont.</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOD -->
+  <section id="food">
+    <div class="container">
+      <h2>Food & Beverage</h2>
+      <div class="grid3">
+        <div class="miniCard">
+          <h3>Vendredi (VIP)</h3>
+          <p>Traiteur + coupe de champagne + petits fours (selon validation).</p>
+        </div>
+        <div class="miniCard">
+          <h3>Samedi</h3>
+          <p>Food truck (liste à confirmer) + options pour tous.</p>
+        </div>
+        <div class="miniCard">
+          <h3>Hydratation</h3>
+          <p>Eau, softs et point boissons (à préciser selon partenaires).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BILLETTERIE -->
+  <section id="billetterie">
+    <div class="container">
+      <div class="card" style="padding:22px; display:flex; gap:14px; justify-content:space-between; align-items:center; flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0 0 6px">Billetterie</h2>
+          <p style="margin:0;opacity:.92">Réservez votre place et recevez le programme final par e-mail.</p>
+        </div>
+        <a class="btn primary" href="https://votre-lien-billetterie.fr" target="_blank" rel="noreferrer">Accéder à la billetterie</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div><b>SPOTLIGHT</b> — MediaSchool / ECS</div>
+      <div>Instagram • Newsletter • Contact</div>
+      <div style="opacity:.85">© 2026 — Mentions légales</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
