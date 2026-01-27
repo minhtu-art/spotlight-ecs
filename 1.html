@@ -65,12 +65,33 @@
       padding:15px 0;
     }
     .nav-container{display:flex; align-items:center; justify-content:space-between;}
-    .brand{display:flex; align-items:center; gap:12px; transform:rotate(-2deg);}
+
+    /* FIX: ẩn menu mobile trên desktop để không bị lộ dòng link dư */
+    .mobile-menu{ display:none; }
+
+    /* ===== LOGO: dùng ẢNH + bordure đen + bóng đen như Billetterie ===== */
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:10px 14px;
+      background: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 18px;
+      box-shadow: var(--shadow-hard);
+      transform: rotate(-2deg);
+    }
+    .brand:hover{
+      transform: rotate(-2deg) translate(2px, 2px);
+      box-shadow: var(--shadow-hover);
+    }
     .brand img{
-      width:50px; height:50px; object-fit:contain;
-      border:2px solid var(--black);
-      border-radius:50%;
-      background:var(--yellow);
+      width: 92px;            /* chỉnh size logo ảnh */
+      height: auto;
+      object-fit: contain;
+      border: 0;              /* bỏ viền tròn cũ */
+      border-radius: 0;       /* bỏ hình tròn */
+      background: transparent;
     }
     .brand-text{display:flex; flex-direction:column; line-height:1;}
     .brand-text strong{
@@ -79,8 +100,13 @@
     .brand-text span{
       font-size:11px; font-weight:600;
       background:var(--pink); color:white;
-      padding:2px 5px; border-radius:4px;
-      display:inline-block; margin-top:3px;
+      padding:6px 10px;
+      border-radius:10px;
+      border: 2px solid var(--black);
+      box-shadow: 3px 3px 0 var(--black);
+      display:inline-block;
+      margin-top:6px;
+      width: fit-content;
     }
 
     .desktop-menu ul{display:flex; gap:30px;}
@@ -133,11 +159,21 @@
       font-weight:900;
       letter-spacing:-2px;
     }
+    
+    /* --- CẬP NHẬT: GẠCH CHÂN GỢN SÓNG BẰNG SVG --- */
     .hero-content h1 span{
       color:var(--pink);
-      text-decoration:underline wavy var(--yellow) 6px;
-      text-underline-offset:8px;
+      display: inline-block;
+      position: relative;
+      /* Sử dụng hình nền SVG để tạo gợn sóng chuẩn xác */
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='10' viewBox='0 0 40 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 5C5 5 5 2 10 2C15 2 15 5 20 5C25 5 25 2 30 2C35 2 35 5 40 5' stroke='%23FECC16' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: bottom;
+      background-size: 40px auto; /* Điều chỉnh độ rộng của một nhịp sóng */
+      padding-bottom: 15px; /* Tạo khoảng trống cho gợn sóng */
+      margin-bottom: -15px; /* Kéo phần tử dưới lên để không bị hở */
     }
+
     .hero-content p{
       font-size:18px; font-weight:500;
       margin-bottom:40px; max-width:500px;
@@ -268,10 +304,16 @@
       color:white;
       padding:5px 10px;
       border-radius:4px;
-      min-width:90px;
+      min-width:110px;
       text-align:center;
       border:2px solid var(--black);
       transform:rotate(-3deg);
+    }
+    
+    /* Thiết kế riêng cho box thời gian của Samedi để đồng bộ màu vàng */
+    #samedi .time {
+      background: var(--yellow);
+      color: var(--black);
     }
 
     .anim-card{
@@ -334,13 +376,6 @@
       gap:40px;
       margin-bottom:40px;
     }
-    .footer-logo img{
-      width:80px;
-      background:var(--yellow);
-      padding:10px;
-      border-radius:50%;
-      border:3px solid white;
-    }
     .footer-links h4{
       color:var(--yellow);
       text-transform:uppercase;
@@ -390,7 +425,7 @@
 
   <header>
     <div class="wrap nav-container">
-      <a href="#" class="brand">
+      <a href="#" class="brand" aria-label="Spotlight Festival ECS">
         <img src="https://i.imgur.com/AQHzQCR.png" alt="Logo Spotlight">
         <div class="brand-text">
           <strong>Spotlight</strong>
@@ -449,16 +484,18 @@
       </div>
 
       <div class="grid-3">
-        <div class="card">
-          <h3 style="color:var(--pink)">Pluridisciplinaire</h3>
+        <div class="card" style="background:var(--pink); color:var(--black);">
+          <h3 style="color:var(--black)">Pluridisciplinaire</h3>
           <p>Musique live, DJ sets, photographie, mode, vidéo. Une programmation riche qui mélange les arts.</p>
         </div>
-        <div class="card" style="background: var(--black); color:white;">
+        
+        <div class="card" style="background: var(--black); color:var(--yellow);">
           <h3 style="color:var(--yellow)">Talents de l'ombre</h3>
           <p>Spotlight met aussi en lumière les réalisateurs, monteurs et techniciens qui font la magie du spectacle.</p>
         </div>
-        <div class="card">
-          <h3 style="color:var(--black)">Communauté</h3>
+
+        <div class="card" style="background:var(--yellow); color:var(--pink);">
+          <h3 style="color:var(--pink)">Communauté</h3>
           <p>Créer de l'adhésion et un sentiment de communauté pour valoriser l'image de l'ECS et du groupe MediaSchool.</p>
         </div>
       </div>
@@ -513,27 +550,42 @@
       </div>
 
       <div id="samedi" class="tab-content card" style="border-color: var(--yellow);">
-        <h3 style="margin-bottom:30px; text-align:center; color:var(--black); background:var(--yellow); display:inline-block; padding:5px 10px; border:2px solid var(--black); transform:rotate(1deg);">
+        <h3 style="margin-bottom:20px; text-align:center; color:var(--black); background:var(--yellow); display:inline-block; padding:5px 10px; border:2px solid var(--black); transform:rotate(1deg);">
           ★ Journée Festival ★
         </h3>
+        
+        <img src="https://i.imgur.com/A4LU673.jpg" alt="Ambiance Samedi" style="width:100%; border-radius:12px; border:2px solid var(--black); margin-bottom:25px; height: 250px; object-fit: cover;">
+
         <div class="schedule-item">
-          <div class="time">10h00</div>
-          <div><strong>Ouverture</strong><br>Expositions Photo, Mode, Vidéo accessibles toute la journée.</div>
+          <div class="time">10h-16h</div>
+          <div><strong>Expos Photo - Mode - Vidéo</strong><br>Accessibles toute la journée.</div>
         </div>
+        
         <div class="schedule-item">
           <div class="time">12h00</div>
-          <div><strong>Animations & Chill</strong><br>Groupes et DJ Set calmes. Déjeuner aux Foodtrucks.</div>
+          <div><strong>Animations & Groupes</strong><br>DJ Set Calmes & Foodtrucks.</div>
         </div>
+        
         <div class="schedule-item">
           <div class="time">14h00</div>
-          <div><strong>Ouverture Grand Public & Live</strong><br>Scène Live, DJ Sets, Projet Commun.</div>
+          <div><strong>Ouverture Grand Public</strong><br>Scène Live & Concerts.</div>
         </div>
+        
         <div class="schedule-item">
-          <div class="time">16h00</div>
-          <div><strong>Interviews</strong><br>Rencontre avec les alumni et les artistes présents.</div>
+          <div class="time">Afternoon</div>
+          <div><strong>Projet Commun</strong><br>Collaboratif & Créatif.</div>
+        </div>
+        
+        <div class="schedule-item">
+          <div class="time">Interview</div>
+          <div><strong>Alumni & Artistes</strong><br>Rencontres exclusives.</div>
+        </div>
+
+        <div style="text-align:center; margin-top:25px;">
+             <a href="#billetterie" class="btn btn-primary" style="padding:15px 40px; font-size:16px;">RÉSERVER SAMEDI</a>
         </div>
       </div>
-    </div>
+      </div>
   </section>
 
   <section id="animations">
@@ -620,86 +672,145 @@
   <section id="billetterie">
     <div class="wrap">
       <div style="background: linear-gradient(135deg, var(--yellow), #FFE36A); padding: 60px; border-radius:20px; text-align:center; box-shadow: var(--shadow-hard); border: 3px solid var(--black); position:relative; overflow:hidden;">
-        <div style="position:absolute; top:-20px; right:-20px; width:100px; height:100px; background:var(--pink); border-radius:50%; border:3px solid var(--black);"></div>
+        
+        <div class="bg-decor bg-pink" style="width:200px; height:200px; top:-50px; right:-50px; opacity:0.5;"></div>
+        
+        <h2 style="font-size:clamp(28px, 4vw, 45px); font-weight:900; margin-bottom:15px; text-transform:uppercase;">
+          Prêt à entrer dans la lumière ?
+        </h2>
+        <p style="font-size:18px; font-weight:600; margin-bottom:30px; max-width:600px; margin-left:auto; margin-right:auto;">
+          L'accès est <strong>gratuit</strong> pour tous les étudiants du groupe MediaSchool sur présentation de la carte étudiante.<br>
+          Tarif extérieur : 5€ (au profit d'une association).
+        </p>
+        
+        <a href="#" class="btn btn-ghost" style="border-width:3px; padding: 18px 40px; font-size:18px;">
+          Réserver ma place
+        </a>
+      </div>
+    </div>
+  </section>
 
-        <h2 style="font-size:40px; margin-bottom:15px; font-weight:900; text-transform:uppercase;">Prêt à vivre l'expérience ?</h2>
-        <p style="font-size:20px; margin-bottom:30px; font-weight:600;">Réservez votre place dès maintenant pour Spotlight.</p>
-        <a href="#" class="btn" style="background:var(--black); color:var(--yellow); padding:18px 50px; font-size:20px;">ACCÉDER À LA BILLETTERIE</a>
+  <section id="faq">
+    <div class="wrap" style="max-width: 800px;">
+      <div class="section-title">
+        <h2>FAQ</h2>
+        <p>Questions fréquentes</p>
       </div>
 
-      <div style="margin-top:80px; max-width:800px; margin-left:auto; margin-right:auto;">
-        <h3 style="text-align:center; margin-bottom:40px; font-size:28px; text-transform:uppercase;">Questions Fréquentes</h3>
+      <details>
+        <summary>Est-ce que l'événement est ouvert à tous ?</summary>
+        <div class="faq-content">
+          Oui ! Priorité aux étudiants de l'école, mais les amis et familles sont les bienvenus le samedi après-midi à partir de 14h.
+        </div>
+      </details>
 
-        <details>
-          <summary>Puis-je venir uniquement pour l'expo ?</summary>
-          <div class="faq-content">Oui, le billet donne accès à l'ensemble du festival, vous pouvez choisir votre moment : expo, live ou animations.</div>
-        </details>
+      <details>
+        <summary>Peut-on manger sur place ?</summary>
+        <div class="faq-content">
+          Absolument. Des Foodtrucks seront installés dans la cour le samedi midi. Le vendredi soir, un cocktail est prévu pour le vernissage.
+        </div>
+      </details>
 
-        <details>
-          <summary>Y a-t-il de quoi manger sur place ?</summary>
-          <div class="faq-content">Oui ! Des Foodtrucks comme Clásico Argentino et Charlie Street Food seront présents le samedi.</div>
-        </details>
-
-        <details>
-          <summary>Où se passe l'événement ?</summary>
-          <div class="faq-content">Le festival se déroule dans les locaux de l'ECS Paris, spécialement aménagés pour l'occasion.</div>
-        </details>
-      </div>
+      <details>
+        <summary>Comment accéder au lieu ?</summary>
+        <div class="faq-content">
+          L'ECS se trouve en plein centre. Métro ligne 1 ou Bus 72. Un parking à vélos est disponible à l'intérieur.
+        </div>
+      </details>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
       <div class="footer-content">
-        <div class="footer-logo">
-          <img src="https://i.imgur.com/AQHzQCR.png" alt="Logo Footer">
-          <p style="margin-top:15px; font-size:14px; color:#ccc; font-weight:600;">Nous mettons en lumière vos talents.</p>
+        <div style="flex:1; min-width:250px;">
+          <a href="#" class="brand" aria-label="Spotlight Festival ECS" style="display:inline-flex; text-decoration:none; margin-bottom:20px;">
+            <img src="https://i.imgur.com/AQHzQCR.png" alt="Logo Spotlight">
+            <div class="brand-text">
+              <strong>Spotlight</strong>
+              <span>Festival ECS</span>
+            </div>
+          </a>
+
+          <p style="max-width:300px; opacity:0.8; margin-top:0;">
+            L'événement annuel célébrant la créativité étudiante sous toutes ses formes.
+          </p>
         </div>
+
         <div class="footer-links">
-          <h4>Liens Rapides</h4>
-          <a href="#programme">Programme</a>
+          <h4>Navigation</h4>
+          <a href="#concept">Le Concept</a>
+          <a href="#programme">Line-up</a>
           <a href="#billetterie">Billetterie</a>
-          <a href="#lieu">Infos Pratiques</a>
         </div>
+
         <div class="footer-links">
           <h4>Suivez-nous</h4>
-          <a href="#">Instagram</a>
-          <a href="#">Facebook</a>
+          <a href="#">Instagram @Spotlight_ECS</a>
           <a href="#">TikTok</a>
+          <a href="#">LinkedIn</a>
         </div>
       </div>
-      <div class="copyright">
-        © 2024 Spotlight by ECS. Projet étudiant Mediaschool.
+
+      <div style="border-top:1px solid rgba(255,255,255,0.2); padding-top:20px; text-align:center; font-size:12px; opacity:0.6;">
+        &copy; 2024 Spotlight Festival - Projet étudiant MediaSchool. Tous droits réservés.
       </div>
     </div>
   </footer>
 
   <script>
-    // Tabs: version robuste (ne dépend pas de "event" global)
-    function openTab(tabName, btnEl) {
-      const contents = document.getElementsByClassName("tab-content");
-      for (let i = 0; i < contents.length; i++) contents[i].classList.remove("active");
-
-      const btns = document.getElementsByClassName("tab-btn");
-      for (let i = 0; i < btns.length; i++) btns[i].classList.remove("active");
-
-      document.getElementById(tabName).classList.add("active");
-      if (btnEl) btnEl.classList.add("active");
-    }
-
-    // Menu mobile
+    // --- GESTION DU MENU MOBILE ---
     const burgerBtn = document.getElementById('burgerBtn');
     const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = mobileMenu.querySelectorAll('a');
 
-    burgerBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-    });
-
-    document.querySelectorAll('.mobile-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
+    if(burgerBtn) {
+      burgerBtn.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.contains('open');
+        if (isOpen) {
+          mobileMenu.classList.remove('open');
+          burgerBtn.innerHTML = "☰";
+        } else {
+          mobileMenu.classList.add('open');
+          burgerBtn.innerHTML = "✕"; 
+        }
       });
-    });
+    }
+
+    if(mobileLinks) {
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          burgerBtn.innerHTML = "☰";
+        });
+      });
+    }
+
+    // --- GESTION DES ONGLETS (TABS) - QUAN TRỌNG ---
+    function openTab(tabName, btnElement) {
+      // 1. Ẩn tất cả tab
+      const contents = document.getElementsByClassName('tab-content');
+      for (let i = 0; i < contents.length; i++) {
+        contents[i].classList.remove('active');
+      }
+
+      // 2. Tắt trạng thái active của nút
+      const buttons = document.getElementsByClassName('tab-btn');
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+      }
+
+      // 3. Hiện tab được chọn
+      const selectedTab = document.getElementById(tabName);
+      if(selectedTab) {
+        selectedTab.classList.add('active');
+      }
+      
+      // 4. Bật trạng thái active cho nút vừa bấm
+      if(btnElement) {
+        btnElement.classList.add('active');
+      }
+    }
   </script>
 </body>
 </html>
